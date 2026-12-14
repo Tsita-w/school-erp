@@ -62,3 +62,86 @@ INSERT INTO classrooms (name, building, capacity, room_type) VALUES
     ('Room 101', 'Main', 30, 'classroom'),
     ('Room 102', 'Main', 30, 'classroom'),
     ('Science Lab', 'Main', 25, 'lab');
+
+-- =====================================================
+-- Permissions and role mapping
+-- =====================================================
+INSERT INTO permissions (code, description) VALUES
+    ('users:read',            'View user accounts'),
+    ('users:create',          'Create user accounts'),
+    ('users:update',          'Update user accounts'),
+    ('users:delete',          'Deactivate or delete user accounts'),
+    ('roles:manage',          'Manage roles and permissions'),
+    ('students:read',         'View students'),
+    ('students:create',       'Register students'),
+    ('students:update',       'Update students'),
+    ('students:delete',       'Deactivate students'),
+    ('teachers:read',         'View teachers'),
+    ('teachers:create',       'Register teachers'),
+    ('teachers:update',       'Update teachers'),
+    ('teachers:delete',       'Deactivate teachers'),
+    ('staff:read',            'View staff'),
+    ('staff:create',          'Register staff'),
+    ('staff:update',          'Update staff'),
+    ('staff:delete',          'Deactivate staff'),
+    ('classes:read',          'View classes, sections and subjects'),
+    ('classes:manage',        'Create and edit classes, sections and subjects'),
+    ('schedules:read',        'View timetables'),
+    ('schedules:manage',      'Create and edit timetables'),
+    ('attendance:read',       'View attendance'),
+    ('attendance:record',     'Record attendance'),
+    ('assignments:read',      'View assignments'),
+    ('assignments:manage',    'Create assignments and record marks'),
+    ('exams:read',            'View examinations and results'),
+    ('exams:manage',          'Create examinations'),
+    ('marks:enter',           'Enter examination marks'),
+    ('reportcards:read',      'View report cards'),
+    ('reportcards:generate',  'Generate report cards'),
+    ('announcements:read',    'View announcements'),
+    ('announcements:manage',  'Create announcements'),
+    ('dashboard:view',        'View the dashboard'),
+    ('reports:view',          'View school reports');
+
+-- Super admin: every permission
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT r.id, p.id FROM roles r CROSS JOIN permissions p
+WHERE r.name = 'super_admin';
+
+-- School admin: everything except managing roles
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT r.id, p.id FROM roles r CROSS JOIN permissions p
+WHERE r.name = 'school_admin' AND p.code <> 'roles:manage';
+
+-- The other roles: explicit list
+INSERT INTO role_permissions (role_id, permission_id)
+SELECT r.id, p.id
+FROM (VALUES
+    ('principal', 'dashboard:view'),   ('principal', 'reports:view'),
+    ('principal', 'students:read'),    ('principal', 'teachers:read'),
+    ('principal', 'staff:read'),       ('principal', 'classes:read'),
+    ('principal', 'schedules:read'),   ('principal', 'attendance:read'),
+    ('principal', 'assignments:read'), ('principal', 'exams:read'),
+    ('principal', 'reportcards:read'), ('principal', 'announcements:read'),
+
+    ('teacher', 'dashboard:view'),     ('teacher', 'students:read'),
+    ('teacher', 'classes:read'),       ('teacher', 'schedules:read'),
+    ('teacher', 'attendance:read'),    ('teacher', 'attendance:record'),
+    ('teacher', 'assignments:read'),   ('teacher', 'assignments:manage'),
+    ('teacher', 'exams:read'),         ('teacher', 'marks:enter'),
+    ('teacher', 'announcements:read'),
+
+    ('registrar', 'dashboard:view'),   ('registrar', 'students:read'),
+    ('registrar', 'students:create'),  ('registrar', 'students:update'),
+    ('registrar', 'classes:read'),     ('registrar', 'announcements:read'),
+
+    ('student', 'dashboard:view'),     ('student', 'attendance:read'),
+    ('student', 'assignments:read'),   ('student', 'exams:read'),
+    ('student', 'reportcards:read'),   ('student', 'schedules:read'),
+    ('student', 'announcements:read'),
+
+    ('parent', 'dashboard:view'),      ('parent', 'attendance:read'),
+    ('parent', 'assignments:read'),    ('parent', 'exams:read'),
+    ('parent', 'reportcards:read'),    ('parent', 'announcements:read')
+) AS m(role_name, permission_code)
+JOIN roles r       ON r.name = m.role_name
+JOIN permissions p ON p.code = m.permission_code;
