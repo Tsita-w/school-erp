@@ -22,9 +22,6 @@ router.post(
   authController.register
 );
 
-// TEMPORARY: only used to test RBAC. We delete this in Phase 5.
-router.get('/rbac-demo', authenticate, requirePermission('roles:manage'), (req, res) => {
-  res.json({ success: true, message: `Welcome, ${req.user.role}. You have roles:manage.` });
-});
+
 
 module.exports = router;

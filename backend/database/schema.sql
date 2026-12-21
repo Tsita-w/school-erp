@@ -32,6 +32,7 @@ DROP TABLE IF EXISTS role_permissions CASCADE;
 DROP TABLE IF EXISTS permissions CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 DROP TABLE IF EXISTS roles CASCADE;
+DROP SEQUENCE IF EXISTS student_number_seq;
 DROP FUNCTION IF EXISTS set_updated_at() CASCADE;
 
 -- -----------------------------------------------------
@@ -180,6 +181,7 @@ CREATE TABLE subjects (
 -- -----------------------------------------------------
 -- STUDENTS
 -- -----------------------------------------------------
+CREATE SEQUENCE student_number_seq START 1;
 CREATE TABLE students (
     id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id         BIGINT UNIQUE REFERENCES users(id) ON DELETE SET NULL,   -- 1:1
