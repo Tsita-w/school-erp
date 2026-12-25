@@ -23,4 +23,12 @@ export const navItems: NavItem[] = [
     icon: 'bi-person-plus',
     permissions: ['users:create'],
   },
+  { label: 'Teachers',
+    path: '/teachers',
+    icon: 'bi-person-workspace',
+    permissions: ['teachers:read'] },
+  { label: 'Staff',
+    path: '/staff',
+    icon: 'bi-briefcase',
+    permissions: ['staff:read'] },
 ];

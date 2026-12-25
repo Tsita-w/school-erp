@@ -2,7 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 
 import DashboardLayout from './layouts/DashboardLayout';
 import ProtectedRoute from './routes/ProtectedRoute';
-//this is comment just to push something to keep my streak
+
 import LoginPage from './pages/auth/LoginPage';
 import DashboardPage from './pages/dashboard/DashboardPage';
 import CreateUserPage from './pages/users/CreateUserPage';
@@ -13,6 +13,13 @@ import NotFoundPage from './pages/errors/NotFoundPage';
 import StudentsPage from './pages/students/StudentsPage';
 import StudentDetailPage from './pages/students/StudentDetailPage';
 import StudentFormPage from './pages/students/StudentFormPage';
+
+import TeachersPage from './pages/teachers/TeachersPage';
+import TeacherDetailPage from './pages/teachers/TeacherDetailPage';
+import TeacherFormPage from './pages/teachers/TeacherFormPage';
+import StaffPage from './pages/staff/StaffPage';
+import StaffFormPage from './pages/staff/StaffFormPage';
+
 
 export default function App() {
   return (
@@ -48,6 +55,27 @@ export default function App() {
           {/* Edit Student: requires students:update permission */}
           <Route element={<ProtectedRoute permissions={['students:update']} />}>
             <Route path="students/:id/edit" element={<StudentFormPage />} />
+          </Route>
+
+                    <Route element={<ProtectedRoute permissions={['teachers:read']} />}>
+            <Route path="teachers" element={<TeachersPage />} />
+            <Route path="teachers/:id" element={<TeacherDetailPage />} />
+          </Route>
+          <Route element={<ProtectedRoute permissions={['teachers:create']} />}>
+            <Route path="teachers/new" element={<TeacherFormPage />} />
+          </Route>
+          <Route element={<ProtectedRoute permissions={['teachers:update']} />}>
+            <Route path="teachers/:id/edit" element={<TeacherFormPage />} />
+          </Route>
+
+          <Route element={<ProtectedRoute permissions={['staff:read']} />}>
+            <Route path="staff" element={<StaffPage />} />
+          </Route>
+          <Route element={<ProtectedRoute permissions={['staff:create']} />}>
+            <Route path="staff/new" element={<StaffFormPage />} />
+          </Route>
+          <Route element={<ProtectedRoute permissions={['staff:update']} />}>
+            <Route path="staff/:id/edit" element={<StaffFormPage />} />
           </Route>
 
           {/* Not found */}
