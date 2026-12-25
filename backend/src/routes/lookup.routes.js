@@ -4,9 +4,14 @@ const { authenticate, requirePermission } = require('../middleware/auth');
 
 const router = express.Router();
 
-router.get('/sections', authenticate, requirePermission('classes:read'), async (req, res) => {
-  const sections = await lookupService.listSections();
-  res.json({ success: true, data: sections });
+router.use(authenticate, requirePermission('classes:read'));
+
+router.get('/sections', async (req, res) => {
+  res.json({ success: true, data: await lookupService.listSections() });
+});
+
+router.get('/subjects', async (req, res) => {
+  res.json({ success: true, data: await lookupService.listSubjects() });
 });
 
 module.exports = router;
