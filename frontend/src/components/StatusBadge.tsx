@@ -3,12 +3,14 @@ const COLORS: Record<string, string> = {
   inactive: 'secondary',
   graduated: 'info',
   transferred: 'warning',
+  on_leave: 'warning',
+  resigned: 'dark',
 };
 
 export default function StatusBadge({ status }: { status: string }) {
   return (
     <span className={`badge text-bg-${COLORS[status] ?? 'secondary'} text-capitalize`}>
-      {status}
+      {status.replace('_', ' ')}
     </span>
   );
 }
