@@ -117,3 +117,114 @@ export interface CreateStudentPayload extends StudentPayload {
 export interface UpdateStudentPayload extends StudentPayload {
   status: StudentStatus;
 }
+
+export type EmployeeStatus = 'active' | 'inactive' | 'on_leave' | 'resigned';
+
+export interface ListQuery {
+  search?: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface SubjectOption {
+  id: number;
+  name: string;
+  code: string;
+}
+
+export interface TeacherListItem {
+  id: string;
+  employee_number: string;
+  first_name: string;
+  last_name: string;
+  gender: Gender;
+  phone: string | null;
+  qualification: string | null;
+  status: EmployeeStatus;
+  account_email: string | null;
+  assignment_count: number;
+}
+
+export interface TeacherAssignment {
+  id: number;
+  section_id: number;
+  subject_id: number;
+  is_class_teacher: boolean;
+  class_name: string;
+  section_name: string;
+  subject_name: string;
+  subject_code: string;
+}
+
+export interface TeacherDetail {
+  id: string;
+  employee_number: string;
+  first_name: string;
+  last_name: string;
+  gender: Gender;
+  date_of_birth: string | null;
+  phone: string | null;
+  address: string | null;
+  qualification: string | null;
+  hire_date: string;
+  status: EmployeeStatus;
+  account_email: string | null;
+  assignments: TeacherAssignment[];
+}
+
+export interface TeacherPayload {
+  firstName: string;
+  lastName: string;
+  gender: Gender;
+  dateOfBirth: string | null;
+  phone: string;
+  address: string;
+  qualification: string;
+  hireDate: string | null;
+}
+
+export interface CreateTeacherPayload extends TeacherPayload {
+  account: { email: string; password: string } | null;
+}
+
+export interface UpdateTeacherPayload extends TeacherPayload {
+  status: EmployeeStatus;
+}
+
+export interface AssignmentPayload {
+  sectionId: number;
+  subjectId: number;
+  isClassTeacher: boolean;
+}
+
+export interface StaffMember {
+  id: string;
+  employee_number: string;
+  first_name: string;
+  last_name: string;
+  gender: Gender;
+  job_title: string;
+  department: string | null;
+  responsibilities: string | null;
+  phone: string | null;
+  address: string | null;
+  hire_date: string;
+  status: EmployeeStatus;
+}
+
+export interface StaffPayload {
+  firstName: string;
+  lastName: string;
+  gender: Gender;
+  jobTitle: string;
+  department: string;
+  responsibilities: string;
+  phone: string;
+  address: string;
+  hireDate: string | null;
+}
+
+export interface UpdateStaffPayload extends StaffPayload {
+  status: EmployeeStatus;
+}
