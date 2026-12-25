@@ -1,6 +1,5 @@
 const db = require('../config/db');
 
-// Sections of the current academic year, with their class names
 const listSections = async () => {
   const { rows } = await db.query(
     `SELECT s.id, s.name AS section_name, s.capacity, c.id AS class_id, c.name AS class_name
@@ -13,4 +12,11 @@ const listSections = async () => {
   return rows;
 };
 
-module.exports = { listSections };
+const listSubjects = async () => {
+  const { rows } = await db.query(
+    'SELECT id, name, code FROM subjects WHERE is_active = TRUE ORDER BY name'
+  );
+  return rows;
+};
+
+module.exports = { listSections, listSubjects };
