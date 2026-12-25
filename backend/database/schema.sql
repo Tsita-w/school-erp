@@ -33,6 +33,8 @@ DROP TABLE IF EXISTS permissions CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 DROP TABLE IF EXISTS roles CASCADE;
 DROP SEQUENCE IF EXISTS student_number_seq;
+DROP SEQUENCE IF EXISTS teacher_number_seq;
+DROP SEQUENCE IF EXISTS staff_number_seq;
 DROP FUNCTION IF EXISTS set_updated_at() CASCADE;
 
 -- -----------------------------------------------------
@@ -247,6 +249,9 @@ CREATE INDEX idx_student_guardians_guardian_id ON student_guardians (guardian_id
 -- Each student may have at most ONE primary contact
 CREATE UNIQUE INDEX idx_student_guardians_one_primary
     ON student_guardians (student_id) WHERE is_primary = TRUE;
+
+CREATE SEQUENCE teacher_number_seq START 1;
+CREATE SEQUENCE staff_number_seq START 1;
 
 -- -----------------------------------------------------
 -- TEACHERS
