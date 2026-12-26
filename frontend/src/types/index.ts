@@ -228,3 +228,64 @@ export interface StaffPayload {
 export interface UpdateStaffPayload extends StaffPayload {
   status: EmployeeStatus;
 }
+
+export interface ClassListItem {
+  id: number;
+  name: string;
+  level: number;
+  description: string | null;
+  section_count: number;
+  student_count: number;
+  subject_count: number;
+}
+
+export interface SectionSummary {
+  id: number;
+  name: string;
+  capacity: number;
+  student_count: number;
+  class_teacher: string | null;
+}
+
+export interface ClassSubjectChoice {
+  id: number;
+  name: string;
+  code: string;
+  assigned: boolean;
+}
+
+export interface ClassDetail {
+  id: number;
+  name: string;
+  level: number;
+  description: string | null;
+  sections: SectionSummary[];
+  subjects: ClassSubjectChoice[];
+}
+
+export interface ClassPayload {
+  name: string;
+  level: number;
+  description: string;
+}
+
+export interface SectionPayload {
+  name: string;
+  capacity: number;
+}
+
+export interface SubjectItem {
+  id: number;
+  name: string;
+  code: string;
+  description: string | null;
+  is_active: boolean;
+  class_count: number;
+}
+
+export interface SubjectPayload {
+  name: string;
+  code: string;
+  description: string;
+  isActive: boolean;
+}
