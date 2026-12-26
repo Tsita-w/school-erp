@@ -31,4 +31,12 @@ export const navItems: NavItem[] = [
     path: '/staff',
     icon: 'bi-briefcase',
     permissions: ['staff:read'] },
+  { label: 'Classes',
+    path: '/classes',
+    icon: 'bi-diagram-3',
+    permissions: ['classes:read'] },
+  { label: 'Subjects',
+    path: '/subjects',
+    icon: 'bi-journal-text',
+    permissions: ['classes:read'] },
 ];
