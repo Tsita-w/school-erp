@@ -20,6 +20,10 @@ import TeacherFormPage from './pages/teachers/TeacherFormPage';
 import StaffPage from './pages/staff/StaffPage';
 import StaffFormPage from './pages/staff/StaffFormPage';
 
+import ClassesPage from './pages/classes/ClassesPage';
+import ClassDetailPage from './pages/classes/ClassDetailPage';
+import SubjectsPage from './pages/subjects/SubjectsPage';
+
 
 export default function App() {
   return (
@@ -76,6 +80,12 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute permissions={['staff:update']} />}>
             <Route path="staff/:id/edit" element={<StaffFormPage />} />
+          </Route>
+
+          <Route element={<ProtectedRoute permissions={['classes:read']} />}>
+            <Route path="classes" element={<ClassesPage />} />
+            <Route path="classes/:id" element={<ClassDetailPage />} />
+            <Route path="subjects" element={<SubjectsPage />} />
           </Route>
 
           {/* Not found */}
