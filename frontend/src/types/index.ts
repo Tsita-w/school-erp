@@ -289,3 +289,62 @@ export interface SubjectPayload {
   description: string;
   isActive: boolean;
 }
+
+export type RoomType = 'classroom' | 'lab' | 'library' | 'gym' | 'hall';
+
+export interface ClassroomItem {
+  id: number;
+  name: string;
+  building: string | null;
+  capacity: number;
+  room_type: RoomType;
+  is_active: boolean;
+  lesson_count: number;
+}
+
+export interface ClassroomPayload {
+  name: string;
+  building: string;
+  capacity: number;
+  roomType: RoomType;
+  isActive: boolean;
+}
+
+export interface TeacherOption {
+  id: string;
+  name: string;
+}
+
+export interface ScheduleEntry {
+  id: number;
+  section_id: number;
+  subject_id: number;
+  teacher_id: string;
+  classroom_id: number;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+  class_name: string;
+  section_name: string;
+  subject_name: string;
+  subject_code: string;
+  teacher_name: string;
+  classroom_name: string;
+}
+
+export interface ScheduleOption {
+  teacher_id: string;
+  subject_id: number;
+  teacher_name: string;
+  subject_name: string;
+}
+
+export interface SchedulePayload {
+  sectionId: number;
+  subjectId: number;
+  teacherId: number;
+  classroomId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+}
