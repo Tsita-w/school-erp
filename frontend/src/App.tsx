@@ -24,6 +24,9 @@ import ClassesPage from './pages/classes/ClassesPage';
 import ClassDetailPage from './pages/classes/ClassDetailPage';
 import SubjectsPage from './pages/subjects/SubjectsPage';
 
+import TimetablePage from './pages/timetable/TimetablePage';
+import ClassroomsPage from './pages/classrooms/ClassroomsPage';
+
 
 export default function App() {
   return (
@@ -87,6 +90,16 @@ export default function App() {
             <Route path="classes/:id" element={<ClassDetailPage />} />
             <Route path="subjects" element={<SubjectsPage />} />
           </Route>
+
+          <Route element={<ProtectedRoute permissions={['schedules:read']} />}>
+            <Route path="timetable" element={<TimetablePage />} />
+          </Route>
+
+           <Route element={<ProtectedRoute permissions={['classes:read']} />}>
+            <Route path="classrooms" element={<ClassroomsPage />} />
+          </Route>
+
+          {/* Catch-all route for 404 Not Found */}
 
           {/* Not found */}
           <Route path="*" element={<NotFoundPage />} />
