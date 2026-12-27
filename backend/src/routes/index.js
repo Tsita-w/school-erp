@@ -7,6 +7,8 @@ const staffRoutes = require('./staff.routes');
 const classRoutes = require('./class.routes');
 const sectionRoutes = require('./section.routes');
 const subjectRoutes = require('./subject.routes');
+const classroomRoutes = require('./classroom.routes');
+const scheduleRoutes = require('./schedule.routes');
 const lookupRoutes = require('./lookup.routes');
 
 const router = express.Router();
@@ -19,7 +21,9 @@ router.use('/staff', staffRoutes);
 router.use('/classes', classRoutes);
 router.use('/sections', sectionRoutes);
 router.use('/subjects', subjectRoutes);
+router.use('/classrooms', classroomRoutes);
+router.use('/schedules', scheduleRoutes);
 router.use('/lookups', lookupRoutes);
-// Phase 8b: router.use('/schedules', scheduleRoutes);
+// Phase 9: router.use('/attendance', attendanceRoutes);
 
 module.exports = router;
