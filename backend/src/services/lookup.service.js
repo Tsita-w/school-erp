@@ -19,4 +19,13 @@ const listSubjects = async () => {
   return rows;
 };
 
-module.exports = { listSections, listSubjects };
+const listTeachers = async () => {
+  const { rows } = await db.query(
+    `SELECT id, first_name || ' ' || last_name AS name
+     FROM teachers WHERE status = 'active'
+     ORDER BY last_name, first_name`
+  );
+  return rows;
+};
+
+module.exports = { listSections, listSubjects, listTeachers };
