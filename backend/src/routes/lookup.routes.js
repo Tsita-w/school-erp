@@ -14,4 +14,8 @@ router.get('/subjects', async (req, res) => {
   res.json({ success: true, data: await lookupService.listSubjects() });
 });
 
+router.get('/teachers', async (req, res) => {
+  res.json({ success: true, data: await lookupService.listTeachers() });
+});
+
 module.exports = router;
