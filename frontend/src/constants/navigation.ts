@@ -39,4 +39,12 @@ export const navItems: NavItem[] = [
     path: '/subjects',
     icon: 'bi-journal-text',
     permissions: ['classes:read'] },
+  { label: 'Timetable',
+    path: '/timetable',
+    icon: 'bi-calendar-week',
+    permissions: ['schedules:read'] },
+  { label: 'Classrooms',
+    path: '/classrooms',
+    icon: 'bi-door-open',
+    permissions: ['classes:read'] },
 ];
