@@ -47,4 +47,8 @@ export const navItems: NavItem[] = [
     path: '/classrooms',
     icon: 'bi-door-open',
     permissions: ['classes:read'] },
+  { label: 'Attendance',
+    path: '/attendance',
+    icon: 'bi-calendar-check',
+    permissions: ['attendance:read'] },
 ];
