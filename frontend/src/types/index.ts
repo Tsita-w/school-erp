@@ -348,3 +348,65 @@ export interface SchedulePayload {
   startTime: string;
   endTime: string;
 }
+
+export type AttendanceStatus = 'present' | 'absent' | 'late' | 'excused';
+
+export interface AttendanceSection {
+  id: number;
+  section_name: string;
+  class_name: string;
+  student_count: number;
+}
+
+export interface RosterStudent {
+  id: string;
+  student_number: string;
+  first_name: string;
+  last_name: string;
+  status: AttendanceStatus | null;
+  remarks: string | null;
+}
+
+export interface RosterPayload {
+  sectionId: number;
+  date: string;
+  records: { studentId: number; status: AttendanceStatus; remarks: string }[];
+}
+
+export interface AttendanceRecord {
+  id: string;
+  attendance_date: string;
+  status: AttendanceStatus;
+  remarks: string | null;
+  student_id: string;
+  student_number: string;
+  first_name: string;
+  last_name: string;
+  class_name: string;
+  section_name: string;
+}
+
+export interface RecordsQuery {
+  sectionId?: string;
+  studentId?: string;
+  from?: string;
+  to?: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface AttendanceSummaryRow {
+  id: string;
+  student_number: string;
+  first_name: string;
+  last_name: string;
+  class_name: string | null;
+  section_name: string | null;
+  present: number;
+  absent: number;
+  late: number;
+  excused: number;
+  total: number;
+  percentage: number | null;
+}
