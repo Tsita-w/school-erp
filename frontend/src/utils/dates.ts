@@ -9,3 +9,12 @@ export const monthStartString = () => {
   const d = new Date();
   return toDateString(new Date(d.getFullYear(), d.getMonth(), 1));
 };
+
+// ISO timestamp from the server -> value for <input type="datetime-local">
+export const toDateTimeLocal = (iso: string) => {
+  const d = new Date(iso);
+  return `${toDateString(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
+export const formatDateTime = (iso: string) =>
+  new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
