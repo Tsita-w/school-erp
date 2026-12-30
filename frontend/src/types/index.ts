@@ -410,3 +410,91 @@ export interface AttendanceSummaryRow {
   total: number;
   percentage: number | null;
 }
+
+export type SubmissionStatus = 'pending' | 'submitted' | 'late' | 'graded';
+
+export interface AssignmentOption {
+  section_id: number;
+  subject_id: number;
+  teacher_id: string;
+  class_name: string;
+  section_name: string;
+  subject_name: string;
+  teacher_name: string;
+}
+
+export interface AssignmentListItem {
+  id: string;
+  title: string;
+  due_date: string;
+  max_marks: string;
+  section_id: number;
+  subject_id: number;
+  class_name: string;
+  section_name: string;
+  subject_name: string;
+  teacher_name: string;
+  student_count: number;
+  submitted_count: number;
+  graded_count: number;
+}
+
+export interface AssignmentResult {
+  student_id: string;
+  student_number: string;
+  first_name: string;
+  last_name: string;
+  status: SubmissionStatus;
+  marks_obtained: string | null;
+  feedback: string | null;
+}
+
+export interface AssignmentDetail {
+  id: string;
+  title: string;
+  description: string | null;
+  due_date: string;
+  max_marks: string;
+  section_id: number;
+  subject_id: number;
+  teacher_id: string;
+  class_name: string;
+  section_name: string;
+  subject_name: string;
+  teacher_name: string;
+  created_at: string;
+  results: AssignmentResult[];
+}
+
+export interface AssignmentQuery {
+  sectionId?: string;
+  subjectId?: string;
+  when?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface AssignmentCreatePayload {
+  sectionId: number;
+  subjectId: number;
+  title: string;
+  description: string;
+  dueDate: string;
+  maxMarks: number;
+}
+
+export interface AssignmentUpdatePayload {
+  title: string;
+  description: string;
+  dueDate: string;
+  maxMarks: number;
+}
+
+export interface ResultsPayload {
+  results: {
+    studentId: number;
+    status: 'pending' | 'submitted' | 'late';
+    marks: number | null;
+    feedback: string;
+  }[];
+}
