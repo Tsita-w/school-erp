@@ -29,6 +29,9 @@ import ClassroomsPage from './pages/classrooms/ClassroomsPage';
 
 import AttendancePage from './pages/attendance/AttendancePage';
 
+import AssignmentsPage from './pages/assignments/AssignmentsPage';
+import AssignmentDetailPage from './pages/assignments/AssignmentDetailPage';
+
 
 export default function App() {
   return (
@@ -103,6 +106,11 @@ export default function App() {
 
           <Route element={<ProtectedRoute permissions={['attendance:read']} />}>
             <Route path="attendance" element={<AttendancePage />} />
+          </Route>
+
+          <Route element={<ProtectedRoute permissions={['assignments:read']} />}>
+            <Route path="assignments" element={<AssignmentsPage />} />
+            <Route path="assignments/:id" element={<AssignmentDetailPage />} />
           </Route>
 
           {/* Catch-all route for 404 Not Found */}

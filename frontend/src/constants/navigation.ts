@@ -51,4 +51,8 @@ export const navItems: NavItem[] = [
     path: '/attendance',
     icon: 'bi-calendar-check',
     permissions: ['attendance:read'] },
+  { label: 'Assignments',
+    path: '/assignments',
+    icon: 'bi-journal-check',
+    permissions: ['assignments:read'] },
 ];
