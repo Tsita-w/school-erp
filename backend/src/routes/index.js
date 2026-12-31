@@ -12,6 +12,7 @@ const scheduleRoutes = require('./schedule.routes');
 const lookupRoutes = require('./lookup.routes');
 const attendanceRoutes = require('./attendance.routes');
 const assignmentRoutes = require('./assignment.routes');
+const examRoutes = require('./exam.routes');
 
 const router = express.Router();
 
@@ -28,6 +29,7 @@ router.use('/schedules', scheduleRoutes);
 router.use('/attendance', attendanceRoutes);
 router.use('/lookups', lookupRoutes);
 router.use('/assignments', assignmentRoutes);
+router.use('/exams', examRoutes);
 // Phase 9: router.use('/attendance', attendanceRoutes);
 
 module.exports = router;
