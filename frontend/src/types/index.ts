@@ -498,3 +498,157 @@ export interface ResultsPayload {
     feedback: string;
   }[];
 }
+
+export type ExamType = 'quiz' | 'midterm' | 'final';
+
+export interface TermOption {
+  id: number;
+  name: string;
+  start_date: string;
+  end_date: string;
+  year_name: string;
+  is_current: boolean;
+}
+
+export interface GradeBand {
+  id: number;
+  letter: string;
+  min_percentage: string;
+  max_percentage: string;
+  remark: string | null;
+}
+
+export interface ExamDetail {
+  id: number;
+  name: string;
+  exam_type: ExamType;
+  exam_date: string;
+  start_time: string | null;
+  duration_minutes: number | null;
+  total_marks: string;
+  pass_marks: string;
+  term_id: number;
+  class_id: number;
+  subject_id: number;
+  term_name: string;
+  term_start: string;
+  term_end: string;
+  class_name: string;
+  subject_name: string;
+}
+
+export interface ExamListItem extends ExamDetail {
+  marks_count: number;
+  student_count: number;
+}
+
+export interface ExamQuery {
+  termId?: string;
+  classId?: string;
+  when?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface ExamPayload {
+  termId: number;
+  classId: number;
+  subjectId: number;
+  name: string;
+  examType: ExamType;
+  examDate: string;
+  startTime: string | null;
+  durationMinutes: number | null;
+  totalMarks: number;
+  passMarks: number;
+}
+
+export interface ExamUpdatePayload {
+  name: string;
+  examDate: string;
+  startTime: string | null;
+  durationMinutes: number | null;
+  totalMarks: number;
+  passMarks: number;
+}
+
+export interface MarksRosterStudent {
+  id: string;
+  student_number: string;
+  first_name: string;
+  last_name: string;
+  section_name: string;
+  marks_obtained: string | null;
+  is_absent: boolean;
+  remarks: string | null;
+}
+
+export interface MarksPayload {
+  marks: { studentId: number; marks: number | null; isAbsent: boolean; remarks: string }[];
+}
+
+export interface ExamResultRow {
+  student_id: string;
+  student_number: string;
+  first_name: string;
+  last_name: string;
+  section_name: string;
+  marks_obtained: string | null;
+  is_absent: boolean;
+  remarks: string | null;
+  percentage: string | null;
+  grade: string | null;
+  passed: boolean | null;
+  class_rank: number | null;
+}
+
+export interface ExamStats {
+  entered: number;
+  absent: number;
+  average: number | null;
+  highest: number | null;
+  lowest: number | null;
+  passed: number;
+  passRate: number | null;
+}
+
+export interface ExamResults {
+  exam: ExamDetail;
+  results: ExamResultRow[];
+  stats: ExamStats | null;
+}
+
+export interface PerformanceExam {
+  id: number;
+  name: string;
+  exam_type: ExamType;
+  exam_date: string;
+  total_marks: string;
+  pass_marks: string;
+  subject_name: string;
+  marks_obtained: string | null;
+  is_absent: boolean;
+  percentage: string | null;
+  grade: string | null;
+}
+
+export interface Performance {
+  student: {
+    id: string;
+    student_number: string;
+    first_name: string;
+    last_name: string;
+    class_name: string;
+    section_name: string;
+  };
+  term: { id: number; name: string };
+  exams: PerformanceExam[];
+  summary: {
+    counted: number;
+    obtained: number;
+    possible: number;
+    average: number | null;
+    grade: string | null;
+    passedCount: number;
+  };
+}
