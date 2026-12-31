@@ -53,6 +53,12 @@ export default function StudentDetailPage() {
           {s.first_name} {s.last_name} <StatusBadge status={s.status} />
         </h1>
         <div className="d-flex gap-2">
+            {hasPermission('exams:read') && (
+            <Link to={`/students/${s.id}/performance`} className="btn btn-outline-primary">
+              <i className="bi bi-graph-up me-1"></i>
+              Performance
+            </Link>
+          )}
           <Link to="/students" className="btn btn-outline-secondary">Back</Link>
           {hasPermission('students:update') && (
             <Link to={`/students/${s.id}/edit`} className="btn btn-primary">

@@ -32,6 +32,11 @@ import AttendancePage from './pages/attendance/AttendancePage';
 import AssignmentsPage from './pages/assignments/AssignmentsPage';
 import AssignmentDetailPage from './pages/assignments/AssignmentDetailPage';
 
+import ExamsPage from './pages/exams/ExamsPage';
+import ExamDetailPage from './pages/exams/ExamDetailPage';
+import MarksEntryPage from './pages/exams/MarksEntryPage';
+import StudentPerformancePage from './pages/exams/StudentPerformancePage';
+
 
 export default function App() {
   return (
@@ -112,6 +117,17 @@ export default function App() {
             <Route path="assignments" element={<AssignmentsPage />} />
             <Route path="assignments/:id" element={<AssignmentDetailPage />} />
           </Route>
+                    <Route element={<ProtectedRoute permissions={['exams:read']} />}>
+            <Route path="exams" element={<ExamsPage />} />
+            <Route path="exams/:id" element={<ExamDetailPage />} />
+            <Route path="students/:id/performance" element={<StudentPerformancePage />} />
+            <Route path="performance" element={<StudentPerformancePage />} />
+          </Route>
+          <Route element={<ProtectedRoute permissions={['marks:enter']} />}>
+            <Route path="exams/:id/marks" element={<MarksEntryPage />} />
+          </Route>
+
+
 
           {/* Catch-all route for 404 Not Found */}
 

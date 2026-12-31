@@ -55,4 +55,5 @@ export const navItems: NavItem[] = [
     path: '/assignments',
     icon: 'bi-journal-check',
     permissions: ['assignments:read'] },
+  { label: 'Examinations', path: '/exams', icon: 'bi-clipboard-check', permissions: ['exams:read'] },
 ];
